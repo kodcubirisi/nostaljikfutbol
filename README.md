@@ -36,7 +36,7 @@ Bir maçta bir özellik en çok 12 puan değişir. Değerler tarayıcıda saklan
 - **Harçlık:** Galibiyet 40, beraberlik 20, yenilgi 10, her golün 3 bin lira; Orta 1,4 kat, Zor 2 kat verir. Bakkalda top, ayakkabı, forma ve taso paketi alınır.
 - **Koleksiyon:** 10 taso, 8 misket, 15 futbolcu kartı ve 13 görev.
 - Hepsi tarayıcıda saklanır. ⚙️ menüsünden gol tekrarı Kapalı, Bazen ya da Her gol yapılabilir.
-- **Hakem:** Esnaftan biri yönetir, kararların yaklaşık üçte biri yanlış olabilir. Tartışma çıkar, sonra barışılır.
+- **Hakem:** Esnaftan biri yönetir, bir maçta yalnızca 1 ya da 2 kez yanlış karar verir (`hataZamani`). Tartışma çıkar, sonra barışılır.
 
 ## Mahalle spikeri
 **Erkek spiker (varsayılan):** `js/spiker-erkek.js` içindeki hazır kayıtlar; [Piper](https://github.com/rhasspy/piper) ile `tr_TR-fahrettin-medium` sesi kullanılarak üretildi. İnternet istemez. Sesin veri seti CC0'dır; model kartına göre İngilizce "lessac" sesinden ince ayarlanmıştır, bu temel ses araştırma amaçlı lisanslı olduğundan ticari kullanımdan önce koşulları kontrol edin. Listede olmayan oyuncu adlarında "Kaptan" der.
