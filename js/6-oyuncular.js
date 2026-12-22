@@ -19,26 +19,26 @@ const names=['Sen'];let kids=[],teams,pool,size,me,digerleri=[],kaleciAd=[];
 const teams0=()=>isim($('nm').value).trim()||'Kaptan';
 function draft(n){names[0]=teams0();const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();noise(300,.04);rainGain=noise(2500,0);size=n;const cem=names[0]=='Cem'?'Hakan':'Cem';teams=[[names[0]],[cem]];
 const tum=karistir(Object.keys(KADRO).filter(k=>k!=names[0]&&k!=cem)),m=2*n;pool=tum.slice(0,m);if(!pool.some(k=>KADRO[k][5]>=70))pool[0]=tum.find(k=>KADRO[k][5]>=70);digerleri=tum.filter(k=>!pool.includes(k));
-ask('<h3>Formanı seç</h3><p>Rakip takım farklı bir forma giyecek.</p>',FORMA.map((f,i)=>[f,i]).filter(([f])=>!f.para||kasa.forma.includes(f.ad)).map(([f,i])=>[f.ad,()=>{kit=[i,pick([0,1,2,3].filter(j=>j!=i))];macAyar(()=>kuralSec(choose))}]))}
+ask('<h3>Formanı seç</h3><p>Rakip takım farklı bir forma giyecek.</p>',FORMA.map((f,i)=>[f,i]).filter(([f])=>!f.para||kasa.forma.includes(f.ad)).map(([f,i])=>[f.ad,()=>{kit=[i,pick([0,1,2,3].filter(j=>j!=i))];macAyar(()=>kuralSec(()=>adimSay(choose)))}]))}
 const FORMA=[{ad:'Siyah Beyaz',a:'#151515',b:'#f4f4f4',s:'#151515'},{ad:'Sarı Kırmızı',a:'#f7b500',b:'#b3121f',s:'#f4f4f4'},{ad:'Sarı Lacivert',a:'#ffd800',b:'#0b1f5c',s:'#0b1f5c'},{ad:'Kırmızı Beyaz',a:'#d3121f',b:'#f4f4f4',s:'#f4f4f4'}];
 let kit=[3,0],owner=null,recv=null,calma=0;
-const AD=t=>FORMA[kit[t]].ad,lin=linr,ort=t=>Math.round(t.reduce((s,n)=>s+deger(ozellik(n)),0)/t.length);
+const AD=t=>t==1&&abiMac?'Abiler':FORMA[kit[t]].ad,lin=linr,ort=t=>Math.round(t.reduce((s,n)=>s+deger(ozellik(n)),0)/t.length);
 const enIyi=l=>[...l].sort((a,b)=>deger(ozellik(b))-deger(ozellik(a)))[0];
 function choose(){if(teams[0].length>=size&&teams[1].length>=size)return kaleciSec();
-kartSec(`<h3>Kaptan sensin, oyuncunu seç</h3><p class="kadro"><b>${AD(0)}</b> (${teams[0].length}/${size}, güç ${ort(teams[0])}): ${teams[0].map(isim).join(', ')}<br><b>${AD(1)}</b> (${teams[1].length}/${size}, güç ${ort(teams[1])}): ${teams[1].join(', ')}</p>`,pool,nm=>{pool.splice(pool.indexOf(nm),1);teams[0].push(nm);
+kartSec(`<h3>Kaptan sensin, oyuncunu seç</h3><p class="kadro"><b>${AD(0)}</b> (${teams[0].length}/${size}, güç ${ort(teams[0])}): ${teams[0].map(isim).join(', ')}<br><b>${AD(1)}</b> (${teams[1].length}/${size}, güç ${ort(teams[1])}): ${teams[1].join(', ')}</p>`,pool,nm=>{pool.splice(pool.indexOf(nm),1);teams[0].push(nm);if(teams[1].length>=size)return choose();
 const kalan=[...pool].sort((a,b)=>deger(ozellik(b))-deger(ozellik(a))),c=kalan[Math.random()<.65?0:Math.min(kalan.length-1,1+(Math.random()*2|0))];pool.splice(pool.indexOf(c),1);teams[1].push(c);note(`${teams[1][0]} de ${c} adlı oyuncuyu aldı.`);choose()})}
 function kaleciSec(){const ad=t=>teams[t].slice(1).sort((a,b)=>ozellik(b).kal-ozellik(a).kal);kaleciAd[1]=ad(1)[0];digerleri=karistir([...pool,...digerleri]);
-kartSec('<h3>Kaleye kim geçsin?</h3><p>Kaleci özelliği yüksek olan daha çok kurtarır.</p>',ad(0),nm=>{kaleciAd[0]=nm;start()},[],ad(0)[0])}
+kartSec('<h3>Kaleye kim geçsin?</h3><p>Kaleci özelliği yüksek olan daha çok kurtarır.</p>',ad(0),nm=>{kaleciAd[0]=nm;gazozSor(start)},[],ad(0)[0])}
 
 // forma, numara ve saç tuvale çizilir
-function giydir(k){const f=FORMA[kit[k.team]],c1=k.gk?(k.team?'#8e5bd1':'#2fbf71'):f.a,c2=k.gk?'#1f2a30':f.b;
+function giydir(k){if(k.sivil){k.base=k.mats.govde.color.clone();return}const f=FORMA[kit[k.team]],c1=k.gk?(k.team?'#8e5bd1':'#2fbf71'):f.a,c2=k.gk?'#1f2a30':f.b;
 const t=tex(1024,512,g=>{if(k.gk){g.fillStyle=c1;g.fillRect(0,0,1024,512);g.fillStyle=c2;g.fillRect(0,150,1024,34);g.fillStyle='#fff';g.fillRect(0,184,1024,8)}else for(let i=0;i<16;i++){g.fillStyle=(i+1>>1)%2?f.b:f.a;g.fillRect(i*64,0,65,512)}
 for(let i=0;i<26;i++){const x=R(0,1024),q=g.createLinearGradient(x-22,0,x+22,0);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(.5,'rgba(0,0,0,.13)');q.addColorStop(1,'rgba(255,255,255,.08)');g.fillStyle=q;g.fillRect(x-22,R(60,280),44,R(120,300))}
 if(k.old)for(let i=0;i<5;i++){const x=R(0,1024),y=R(240,450),q=g.createRadialGradient(x,y,0,x,y,46);q.addColorStop(0,'rgba(96,74,48,.5)');q.addColorStop(1,'rgba(96,74,48,0)');g.fillStyle=q;g.fillRect(x-46,y-46,92,92)}
 g.textAlign='center';g.lineJoin='round';g.strokeStyle='#111';g.fillStyle='#fff';g.font='900 210px "Trebuchet MS",sans-serif';g.lineWidth=24;g.strokeText(k.no,512,350);g.fillText(k.no,512,350);g.font='900 40px "Trebuchet MS",sans-serif';g.lineWidth=9;const ad=k.name.toLocaleUpperCase('tr');g.strokeText(ad,512,140,210);g.fillText(ad,512,140,210);
 g.font='900 76px "Trebuchet MS",sans-serif';g.lineWidth=11;g.strokeText(k.no,62,220);g.fillText(k.no,62,220)});
 t.encoding=THREE.sRGBEncoding;t.anisotropy=8;if(k.mats.govde.map)k.mats.govde.map.dispose();k.mats.govde.map=t;k.mats.govde.color.set(0xffffff);k.mats.govde.needsUpdate=true;k.base=k.mats.govde.color.clone();
-k.mats.kol.color.copy(lin(k.gk?c1:f.b));k.mats.sort.color.copy(lin(k.gk?'#1f2a30':f.s));k.mats.corap.color.copy(lin(c1));k.eldiven.forEach(e=>e.visible=k.gk)}
+k.mats.kol.color.copy(lin(k.gk?c1:f.b));k.mats.sort.color.copy(lin(k.gk?'#1f2a30':f.s));k.mats.corap.color.copy(lin(c1));k.eldiven.forEach(e=>e.visible=k.gk);if(k.kirS)kirTazele(k)}
 let formaNo=2;
 function cocukYap(nm,x,z){const L=KADRO[nm]||[0,0,0,0,0,0,1,'kisa',1,1],old=Math.random()<.4;const B2=nm==names[0]&&!kids.some(q=>q.name==nm);const k=person(pick(['#c9563f','#4f7fae','#d9a63c','#6f9a5c','#8a6fa8']),pick(['#34465c','#5a4632','#2c3a33']),x,z,1.12,{cocuk:true,old,boy:L[6],sacTip:L[7],sac:SAC[L[8]],ten:TEN[L[9]],cil:L[8]>=3,...(B2?{old:false,boy:1,sacTip:ben.sac,sac:SAC[ben.renk],ten:TEN[ben.ten],cil:false,ayak:AYAKLAR[ben.ayak][2]}:{})});
 return Object.assign(k,{name:nm,o:ozellik(nm),fark:{},gol:0,cd:0,old,torn:false,gk:false,no:nm==names[0]?ben.no:0})}

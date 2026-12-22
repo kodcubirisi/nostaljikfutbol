@@ -21,7 +21,7 @@ function anneCagir(){const L=kids.filter(k=>!(k.down>0)&&!(hurt&&hurt.k==k));if(
 sonra(2.7,()=>kids.includes(k)&&say(k,'Tamam anneee!',true));
 // kaptanlar gitmez; takım iki kişinin altına düşmez
 if(k!=me&&k!=kaptan[1]&&say2(k.team)>2&&say2(k.team)>=say2(1-k.team)&&Math.random()<.5)sonra(R(5,8),()=>izinIste(k))}
-function olaylar(dt){for(let i=isler.length;i--;){const s=isler[i];if((s.t-=dt)<=0){isler.splice(i,1);s.f()}if(!bos())return}
+function olaylar(dt){if(abiMac)return;for(let i=isler.length;i--;){const s=isler[i];if((s.t-=dt)<=0){isler.splice(i,1);s.f()}if(!bos())return}
 gelisT-=dt;if(gelisT<0&&!gelis&&clock<SURE-50){gelisT=R(75,110);if(digerleri.length&&yedek.length<3&&Math.random()<.85)cocuklarGel()}
 anneT-=dt;if(anneT<0){anneT=R(24,40);anneCagir()}
 if(gelis&&gelis.every(nm=>yedek.some(k=>k.name==nm&&k.yerinde))){const L=gelis;gelis=null;say(yedek.find(k=>k.name==L[0]),'Abi, biz de oynayabilir miyiz?',true);sonra(1.4,()=>kararVer())}}

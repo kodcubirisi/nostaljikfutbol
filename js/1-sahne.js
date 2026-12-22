@@ -17,7 +17,7 @@ function ball3(r,c,x,y,z,p=scene){const m=new THREE.Mesh(new THREE.SphereGeometr
 function sign(t,x,y,z,ry){const c=document.createElement('canvas');c.width=256;c.height=48;const g=c.getContext('2d');g.fillStyle='#1f4e79';g.fillRect(0,0,256,48);g.fillStyle='#fff';g.font='bold 28px Trebuchet MS';g.textAlign='center';g.fillText(t,128,34);const m=new THREE.Mesh(new THREE.PlaneGeometry(4,.75),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));m.position.set(x,y,z);m.rotation.y=ry;scene.add(m)}
 
 // zemin, saha, tebeşir (yer yer silik)
-let sahaZemin;
+let sahaZemin;const kaleTas=[];
 const ground=box(130,.2,34,0xffffff,0,-.1,1.6);{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#6f6a62';g.fillRect(0,0,256,256);for(let y=0;y<8;y++)for(let x=0;x<9;x++){g.fillStyle=`hsl(35,8%,${R(46,62)}%)`;g.fillRect(x*32-(y%2)*16+1,y*32+1,30,30)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(20,5.6);ground.material.map=t}
 function cyl(a,b,h,c,x,y,z,p=scene){const m=new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,16),M(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m}
 box(130,.05,4,0x55555a,0,0,11.5);
@@ -28,5 +28,5 @@ for(let a=0;a<6.28;a+=.52)chalk(Math.cos(a)*2,Math.sin(a)*2,Math.cos(a+.52)*2,Ma
 for(const s of[-1,1]){chalk(s*13,-3.5,s*10,-3.5);chalk(s*10,-3.5,s*10,3.5);chalk(s*10,3.5,s*13,3.5);}
 box(5,.03,.03,0x333333,-13.5,6.3,-10.6);for(let i=0;i<6;i++)box(.55,R(.5,.9),.04,pick([0xffffff,0xd64545,0x4a78c2,0xf2c14e]),-15.5+i*.8,5.9,-10.6);
 for(let i=0;i<5;i++)for(let j=0;j<7;j+=2)box(.6,.17,1.22,0xf4efe0,(i==2?-27:-18+i*9)-2.4+j*.8,2.5,-10.5);
-for(const x of[-13,13])for(const z of[-2,2])for(let i=0;i<3;i++)ball3(.35-i*.07,0x6f6a63,x+R(-.1,.1),.2+i*.35,z);
+for(const x of[-13,13])for(const z of[-2,2])for(let i=0;i<3;i++)kaleTas.push(ball3(.35-i*.07,0x6f6a63,x+R(-.1,.1),.2+i*.35,z));
 

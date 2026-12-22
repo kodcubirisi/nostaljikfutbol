@@ -60,4 +60,6 @@ Ses yapaydır, gerçek bir kişiye ait değildir. Atıf: Ahenk (https://github.c
 - `js/11-sahalar.js` sahalar
 - `js/11a-hakem.js` hakem (`HAKEMLER`), kaleci uçuşu, maç istatistiği
 - `js/11b-seyirci.js` seyirciler, toz, ağır çekim, pas isteme, devrilen çay, vapur ve martı sesleri
+- `js/11c-doksanlar.js` aldım verdim, gazozuna maç, araba, abiler, küçük kardeş, çeşme, sepet, satıcılar, gece maçı
+- `js/11d-gazete.js` mahalle gazetesi, forma kiri, kartopu, top sekme, ağaca takılan top, cam kovalamacası, poşetli baba
 - `js/12-oyun.js` maç akışı ve kontroller
