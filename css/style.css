@@ -397,3 +397,7 @@ html,body{width:100%;height:100%;height:100dvh;overflow:hidden;overscroll-behavi
 @media(max-height:500px){#panel .menu3 button{min-height:52px;padding:5px;font-size:17px}.secenek i{display:none}}
 @media(orientation:portrait) and (max-width:940px){#msg{bottom:calc(clamp(58px,17vmin,84px) + clamp(70px,21vmin,100px) + 46px + env(safe-area-inset-bottom,0px))}}
 .secici{flex-wrap:wrap}#panel .secici button,#set .secici button{flex:1 1 40%}
+
+/* ── Maç sonu istatistikleri ── */
+.istat{margin:10px 0}.istat table{width:100%;border-collapse:collapse;font-size:14px;background:#fffdf6;border-radius:12px;overflow:hidden}.istat th,.istat td{padding:6px 8px;border-bottom:1px solid #eadfc6;text-align:center}.istat thead th{background:#1f4e79;color:#fff;font-size:13px}.istat tbody th{font-weight:600;color:#59665a;font-size:13px}.istat td{font-weight:900;font-size:16px;width:27%;font-variant-numeric:tabular-nums}
+.goller{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.goller ul{list-style:none;margin:0;padding:8px 10px;background:#fffdf6;border:1.5px solid #d8c7a5;border-radius:11px;text-align:left;font-size:13px}.goller li{padding:2px 0;overflow-wrap:anywhere}.goller em{font-style:normal;font-size:11px;color:#2f7d4f;font-weight:800}.goller small{display:block;color:#6d6a58;font-size:11px}.goller .yok{color:#7d7663}#panel .istat p{margin:7px 0 0;font-size:13px;line-height:1.5}

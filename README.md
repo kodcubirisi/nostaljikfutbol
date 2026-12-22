@@ -35,7 +35,8 @@ Bir maçta bir özellik en çok 12 puan değişir. Değerler tarayıcıda saklan
 - **Özel yetenek:** V tuşu ya da simgeli düğme. Halka dolunca kullanılır.
 - **Harçlık:** Galibiyet 40, beraberlik 20, yenilgi 10, her golün 3 bin lira; Orta 1,4 kat, Zor 2 kat verir. Bakkalda top, ayakkabı, forma ve taso paketi alınır.
 - **Koleksiyon:** 10 taso, 8 misket, 15 futbolcu kartı ve 13 görev.
-- Hepsi tarayıcıda saklanır. ⚙️ menüsünden gol tekrarı kapatılabilir.
+- Hepsi tarayıcıda saklanır. ⚙️ menüsünden gol tekrarı Kapalı, Bazen ya da Her gol yapılabilir.
+- **Hakem:** Esnaftan biri yönetir, kararların yaklaşık üçte biri yanlış olabilir. Tartışma çıkar, sonra barışılır.
 
 ## Mahalle spikeri
 **Erkek spiker (varsayılan):** `js/spiker-erkek.js` içindeki hazır kayıtlar; [Piper](https://github.com/rhasspy/piper) ile `tr_TR-fahrettin-medium` sesi kullanılarak üretildi. İnternet istemez. Sesin veri seti CC0'dır; model kartına göre İngilizce "lessac" sesinden ince ayarlanmıştır, bu temel ses araştırma amaçlı lisanslı olduğundan ticari kullanımdan önce koşulları kontrol edin. Listede olmayan oyuncu adlarında "Kaptan" der.
@@ -56,4 +57,5 @@ Ses yapaydır, gerçek bir kişiye ait değildir. Atıf: Ahenk (https://github.c
 - `js/9-kurallar.js` mahalle kuralları, penaltı, olaylar, yeni hareketler, hayvanlar
 - `js/10-kariyer.js` zorluk, oyuncum, yetenek, bakkal, koleksiyon, sevinç, gol tekrarı
 - `js/11-sahalar.js` sahalar
+- `js/11a-hakem.js` hakem (`HAKEMLER`), kaleci uçuşu, maç istatistiği
 - `js/12-oyun.js` maç akışı ve kontroller
