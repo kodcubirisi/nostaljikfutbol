@@ -16,7 +16,7 @@
 | Pas iste (arkadaşın hemen sana atar) | E | Pas iste düğmesi |
 | Pas (top arkadaşındaysa iste) | X | Pas düğmesi |
 
-👥 düğmesi oyuncu özelliklerini gösterir, ⚙️ menüsünden grafik kalitesi değişir.
+🔒 düğmesi kamera açısını kilitler, tekrar basınca açar. 👥 düğmesi oyuncu özelliklerini gösterir, ⚙️ menüsünden grafik kalitesi değişir.
 
 ## Özellikler nasıl değişir?
 | Olay | Etki |
