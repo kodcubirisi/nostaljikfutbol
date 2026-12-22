@@ -16,6 +16,6 @@ const horn=()=>{tone(390,.5,'sawtooth',.08);tone(490,.5,'sawtooth',.06)};
 const bubs=[];
 let mute=false,forceRain=false,chantT=4,hurt=null;
 function say(p,t,voice){const d=document.createElement('div');d.className='bub';d.textContent=t;if(p.name){const n=document.createElement('b');const sp=document.createElement('span');sp.textContent=p.name;n.append(sp);n.style.color=p.team?'#1e5fbf':'#b83227';d.prepend(n)}document.body.append(d);bubs.push({d,p,t:2.6});
-if(voice&&!mute&&window.speechSynthesis&&!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance(t.replace(/[A-ZÇĞİÖŞÜ]{3,}/g,m=>m.toLocaleLowerCase('tr').replace(/(.)\1{2,}/g,'$1$1')));u.lang='tr-TR';u.pitch=R(1.3,1.9);u.rate=1.15;u.volume=.6;speechSynthesis.speak(u)}else tone(R(500,900),.15,'triangle',.06,R(600,1100))}
+if(voice&&!mute&&!spiker.calan&&!spiker.onem&&window.speechSynthesis&&!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance(t.replace(/[A-ZÇĞİÖŞÜ]{3,}/g,m=>m.toLocaleLowerCase('tr').replace(/(.)\1{2,}/g,'$1$1')));u.lang='tr-TR';u.pitch=R(1.3,1.9);u.rate=1.15;u.volume=.6;speechSynthesis.speak(u)}else tone(R(500,900),.15,'triangle',.06,R(600,1100))}
 let msgT=0;function note(t,s=3){$('msg').textContent=t;$('msg').hidden=false;msgT=s}
 function ask(html,btns){const p=$('panel');p.innerHTML=html+'<div></div>';for(const[t,f]of btns){const b=document.createElement('button');b.textContent=t;b.onclick=()=>{p.hidden=true;f()};p.lastChild.append(b)}p.hidden=false}

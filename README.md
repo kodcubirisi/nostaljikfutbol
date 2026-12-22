@@ -1,6 +1,6 @@
 # Mahalle Maçı ’95
 
-90’ların İstanbul mahallesinde geçen 3 boyutlu sokak futbolu oyunu. Kurulum gerekmez, internetsiz de çalışır.
+90’ların İstanbul mahallesinde geçen 3 boyutlu sokak futbolu oyunu. Kurulum gerekmez, oyun internetsiz de çalışır. Ahenk spikeri ilk kullanımda internet ister.
 
 ## GitHub Pages’te yayınlama
 1. Bu klasördeki her şeyi deponun ana dizinine yükle.
@@ -11,7 +11,8 @@
 |---|---|---|
 | Koş | WASD / ok tuşları | Sol alttaki kumanda ya da sahaya dokunma |
 | Depar | Sol Shift | Çift dokunma |
-| Şut | Boşluk | Şut düğmesi |
+| Şut (baktığın yöne; basılı tut: sert şut; havadaki topa: kafa) | Boşluk | Şut düğmesi |
+| Çalım (top sendeyken) / kayarak top kapma | C | Çalım / Kay düğmesi |
 | Pas (top arkadaşındaysa iste) | X | Pas düğmesi |
 
 👥 düğmesi oyuncu özelliklerini gösterir, ⚙️ menüsünden grafik kalitesi değişir.
@@ -28,6 +29,11 @@
 
 Bir maçta bir özellik en çok 12 puan değişir. Değerler tarayıcıda saklanır; ⚙️ menüsündeki “Oyuncu gelişimini sıfırla” başa döndürür.
 
+## Mahalle spikeri
+Spiker, [Ahenk Cep Türkçe TTS](https://github.com/ozguradmin/ahenk-turkish-tts) ile kullanıcının cihazında konuşur; metin dışarı gönderilmez. İlk kullanımda model Hugging Face'ten, çalıştırıcı jsDelivr'den iner (yaklaşık 21 MB). Üretilen cümleler tarayıcıda saklanır. Açılamazsa cihazın Türkçe sesi konuşur. Cümleler `js/8-spiker.js` içindeki `SPK` listesindedir.
+
+Ses yapaydır, gerçek bir kişiye ait değildir. Atıf: Ahenk (https://github.com/ozguradmin/ahenk-turkish-tts), CC BY 4.0. Veri: *Alania Turkish Synthetic Speech by PatientDesk AI* ve *Alania Turkish Domain Text by PatientDesk AI* (CC BY 4.0). Motor kodu Apache-2.0: `ahenk-kaynak/LICENSE`, `ahenk-kaynak/NOTICE`.
+
 ## Dosyalar
 - `js/1-sahne.js` sahne, ışık, saha
 - `js/2-insanlar.js` karakter çizimi ve hareketi
@@ -36,4 +42,6 @@ Bir maçta bir özellik en çok 12 puan değişir. Değerler tarayıcıda saklan
 - `js/5-ses.js` sesler ve konuşmalar
 - `js/6-oyuncular.js` kadro (`KADRO`), özellikler, takım seçimi
 - `js/7-olaylar.js` kenara gelen çocuklar, anneler, izin (`SURE`: maç süresi)
-- `js/8-oyun.js` maç kuralları ve kontroller
+- `js/8-spiker.js` spiker, `js/ahenk-isci.js` paketlenmiş Ahenk motoru (kaynağı `ahenk-kaynak/`)
+- `js/9-kurallar.js` mahalle kuralları, penaltı, olaylar, yeni hareketler, hayvanlar
+- `js/10-oyun.js` maç akışı ve kontroller

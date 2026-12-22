@@ -34,7 +34,7 @@ const L=[];for(let r=0;r<3;r++)for(let x=-45;x<=45;x+=9)L.push([x+(r%2)*4.5,r*2.
 for(let r=0;r<3;r++)box(120,2.2*r+.1,9.5,0x8f8371,0,1.1*r,27+r*9.5+1,G_guney)}
 // geniş zemin, rıhtım ve iskele
 {const z=new THREE.Mesh(new THREE.PlaneGeometry(220,80),M(0x8d8271));z.rotation.x=-Math.PI/2;z.position.set(0,-.12,56);z.receiveShadow=true;scene.add(z);
-box(130,1.4,1.2,0xa89f90,0,-.75,-15.8);for(let x=-4;x<=4;x+=1.6)box(.18,.9,.18,0x3b4a4a,x,.4,-15.9);box(8.4,.08,.08,0x3b4a4a,0,.82,-15.9);box(8.4,.06,.06,0x3b4a4a,0,.5,-15.9);
+box(130,1.4,1.2,0xa89f90,0,-.75,-15.8);for(const x of[-4,-3.45,-1.2,.3,1.8,3,4])box(.18,.9,.18,0x3b4a4a,x,.4,-15.9);for(const y of[.82,.5]){box(5.4,.07,.07,0x3b4a4a,1.45,y,-15.9);box(.8,.07,.07,0x3b4a4a,-3.8,y,-15.9)}
 box(9,.06,5,0xb8ae9c,0,.02,-13);box(2.2,.25,7,0x7a5a3a,-2.4,-.05,-19);for(const x of[-3.4,-1.4])for(const z2 of[-17,-19.5,-22.3])cyl(.12,.14,1.6,0x4f3a26,x,-.1,z2);
 for(const x of[-3.4,3.4]){box(1.5,.1,.5,0x7d4b28,x,.5,-12.6);box(1.5,.5,.08,0x7d4b28,x,.8,-12.85);for(const d of[-.6,.6])box(.08,.5,.45,0x2f3b35,x+d,.25,-12.6)}}
 // deniz
