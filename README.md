@@ -13,6 +13,7 @@
 | Depar | Sol Shift | Çift dokunma |
 | Şut (baktığın yöne; basılı tut: sert şut; havadaki topa: kafa) | Boşluk | Şut düğmesi |
 | Çalım (top sendeyken) / kayarak top kapma | C | Çalım / Kay düğmesi |
+| Pas iste (arkadaşın hemen sana atar) | E | Pas iste düğmesi |
 | Pas (top arkadaşındaysa iste) | X | Pas düğmesi |
 
 👥 düğmesi oyuncu özelliklerini gösterir, ⚙️ menüsünden grafik kalitesi değişir.
@@ -31,7 +32,7 @@ Bir maçta bir özellik en çok 12 puan değişir. Değerler tarayıcıda saklan
 
 ## Zorluk, sahalar, kariyer
 - **Zorluk:** Kolay, Orta, Zor. Değerler `js/10-kariyer.js` içindeki `ZORLUK` tablosunda.
-- **Sahalar:** Mahalle arası, karlı sokak (top kayar), okul bahçesi (hızlı), sahil (top çabuk durur).
+- **Sahalar:** Mahalle arası, toprak saha (tozlu), karlı sokak (top kayar), okul bahçesi (hızlı), sahil (top çabuk durur).
 - **Özel yetenek:** V tuşu ya da simgeli düğme. Halka dolunca kullanılır.
 - **Harçlık:** Galibiyet 40, beraberlik 20, yenilgi 10, her golün 3 bin lira; Orta 1,4 kat, Zor 2 kat verir. Bakkalda top, ayakkabı, forma ve taso paketi alınır.
 - **Koleksiyon:** 10 taso, 8 misket, 15 futbolcu kartı ve 13 görev.
@@ -58,4 +59,5 @@ Ses yapaydır, gerçek bir kişiye ait değildir. Atıf: Ahenk (https://github.c
 - `js/10-kariyer.js` zorluk, oyuncum, yetenek, bakkal, koleksiyon, sevinç, gol tekrarı
 - `js/11-sahalar.js` sahalar
 - `js/11a-hakem.js` hakem (`HAKEMLER`), kaleci uçuşu, maç istatistiği
+- `js/11b-seyirci.js` seyirciler, toz, ağır çekim, pas isteme, devrilen çay
 - `js/12-oyun.js` maç akışı ve kontroller

@@ -9,6 +9,7 @@ devre:['Beşte devre! Biraz dinlenelim.'],sondk:['Ezana otuz saniye kaldı!'],so
 yetenek:['{ad} özel yeteneğini kullandı! {y}!'],
 yaklas:['{ad} kaleye yaklaşıyor, dikkat!','{ad} geliyor! Vuracak mı, vuracak mı?'],yaklas0:['Tehlikeli geliyorlar!','Kale önü karıştı, kale önü!','İşte fırsat, işte fırsat!'],vurus:['{ad} vurdu!'],ucus:['{ad} uçtu ve kurtardı! İnanılmaz!'],
 golvar:['Hakem golü verdi!'],golyok:['Hakem golü saymadı!'],hakemf:['Hakem düdüğünü çaldı, faul!'],hakemy:['Hakem devam dedi, faul yok!'],karis:['Hakem yanlış gördü, ortalık karıştı!','Eyvah, herkes hakemin başında!'],tatli:['Tatlıya bağladılar, maç devam ediyor!'],
+seyirci:['Seyirciler çoğalıyor, mahalle maça akın ediyor!'],tenha:['Seyircilerin bir kısmı evine dönüyor.'],cay:['Eyvah, esnafın çayı devrildi!'],kovala:['Esnaf çocukları kovalıyor, kaçın çocuklar!'],agir:['Ne kayma ama! Tertemiz aldı topu!'],
 mola:['Gazoz molası! Bakkal amcaya teşekkürler.']};
 const SAYI=['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on'],sayi=n=>n<=10?SAYI[n]:n<20?'on '+SAYI[n-10]:String(n);
 const spiker={mod:'erkek',durum:'kapali',yuzde:0,klip:new Map(),bekle:[],suan:null,calan:null,onem:0,sonKonus:0,db:null,hata:''};
@@ -48,7 +49,7 @@ const L=SPK[tur].map(t=>doldur(t,o)),t=L.find(x=>s.klip.has(x)&&Math.random()<.6
 if(s.mod=='erkek'){const Y=SPK[tur].map(q=>[doldur(q,o),doldur(q,{...o,ad:'Kaptan'})]),tam=Y.filter(y=>ERKEK[y[0]]),[yaz,yedekSes]=pick(tam.length?tam:Y);s.onem=onem;s.sonKonus=simdi;spBant.textContent='📢 '+yaz;spBant.hidden=false;spBantT=3.4;return erkekCal(ERKEK[yaz]?yaz:yedekSes,simdi)}
 s.onem=onem;s.sonKonus=simdi;spBant.textContent='📢 '+t;spBant.hidden=false;spBantT=3.4;
 if(s.mod=='cihaz'||s.durum=='hata')return spCihaz(t);spIste(t,()=>{if(performance.now()-simdi<4500){if(s.klip.has(t))spCal(t);else if(s.durum=='hata')spCihaz(t)}})}
-function spHazirla(){const s=spiker;if(s.mod!='ahenk')return;spAc();const genel=['basla','korner','penalti','pengol','penkac','cam','deniz','bahce','kus','kopek','kedi','simit','cocuk','eve','mola','kacti','faul','baris','seri','sondk','son','devre','gol0','yaklas0','golvar','golyok','hakemf','hakemy','karis','tatli'];
+function spHazirla(){const s=spiker;if(s.mod!='ahenk')return;spAc();const genel=['basla','korner','penalti','pengol','penkac','cam','deniz','bahce','kus','kopek','kedi','simit','cocuk','eve','mola','kacti','faul','baris','seri','sondk','son','devre','gol0','yaklas0','golvar','golyok','hakemf','hakemy','karis','tatli','seyirci','tenha','cay','kovala','agir'];
 SPK.basla.forEach(t=>spIste(t));for(const k of kids){(k.gk?[...SPK.kurtar,...SPK.ucus]:SPK.gol).forEach(t=>spIste(doldur(t,{ad:k.name})))}for(const g of genel)SPK[g].forEach(t=>spIste(t));for(const k of kids)if(!k.gk)for(const g of['yaklas','vurus','topla','calim','kayma','kafa'])SPK[g].forEach(t=>spIste(doldur(t,{ad:k.name})));
 for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a+b)spIste(doldur(SPK.skor[0],{a:sayi(a),b:sayi(b)}))}
 function spMod(m){spiker.mod=m;try{localStorage.setItem('mm95-spiker',m)}catch(e){}if(spiker.calan)try{spiker.calan.stop()}catch(e){}spiker.bekle=[];if(m=='ahenk'&&spiker.durum=='hata')spiker.durum='kapali';if(m=='ahenk'&&state!='wait')spHazirla();spDurum();document.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp==m))}
