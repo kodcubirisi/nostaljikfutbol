@@ -88,4 +88,4 @@ for(const m of isikli)m.emissive.setScalar(gece>.35?.95*Math.min(1,(gece-.35)*3)
 vapur.position.x=(t*1.5+34)%110-55;vapur.position.y=-.75+Math.sin(t*1.1)*.06;vapur.rotation.x=Math.sin(t*.9)*.02;sandal.position.y=-.5+Math.sin(t*1.6)*.08;sandal.rotation.z=Math.sin(t*1.3)*.06;
 const b=kiz.userData.bayrak.geometry.attributes.position;for(let i=0;i<b.count;i++)b.setZ(i,Math.sin(t*5-(b.getX(i)+.6)*5)*.1*(b.getX(i)+.62));b.needsUpdate=true;
 for(const m of martilar){const a=m.a+t*m.v;m.g.position.set(m.x+Math.cos(a)*m.r,m.h+Math.sin(t*.7+m.a)*.6,m.z+Math.sin(a)*m.r*.5);m.g.rotation.y=-a+(m.v>0?0:Math.PI);const k=Math.sin(t*7+m.a*5)*.55*(Math.sin(t*.6+m.a)>-.2?1:.15);m.w[0].rotation.z=-k;m.w[1].rotation.z=k}}
-function gorunum(){const c=cam.position;G_bati.visible=c.x>-19;G_dogu.visible=c.x<19;G_guney.visible=c.z<13;G_kuzey.visible=c.z>-10.5}
+function gorunum(){const c=cam.position;const s=ayar.saha=='sahil';G_bati.visible=!s&&c.x>-19;G_dogu.visible=!s&&c.x<19;G_guney.visible=!s&&c.z<13;G_kuzey.visible=!s&&c.z>-10.5;if(G_okul.visible!==(sahaSu=='okul'&&c.z>-10.5))G_okul.visible=sahaSu=='okul'&&c.z>-10.5}

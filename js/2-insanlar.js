@@ -60,7 +60,7 @@ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;
 let sacTex;
 function person(shirt,short,x,z,s=1,o={}){geolar();const g=new THREE.Group();g.rotation.order='YXZ';g.position.set(x,o.y||0,z);const buyuk=!o.cocuk;g.scale.setScalar(s*(o.boy||1)*(buyuk?1.14:1));scene.add(g);
 const ten=o.ten||pick(TEN),sac=o.sac||pick(buyuk?[...SAC,'#8d8a86']:SAC),mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:linr(c),roughness:r});
-const mTen=mat(ten,.62),mG=mat(shirt),mK=mat(shirt),mS=mat(short),mC=mat('#f1eee6'),mA=mat(o.old?'#6b5a48':pick(['#20242b','#d9dde0','#8b2e2e','#23457c']),.5),mT=mat('#efece4');
+const mTen=mat(ten,.62),mG=mat(shirt),mK=mat(shirt),mS=mat(short),mC=mat('#f1eee6'),mA=mat(o.ayak||(o.old?'#6b5a48':pick(['#20242b','#d9dde0','#8b2e2e','#23457c'])),.5),mT=mat('#efece4');
 if(!sacTex){sacTex=tex(128,64,q=>{q.fillStyle='#ddd';q.fillRect(0,0,128,64);for(let i=0;i<260;i++){q.fillStyle=`rgba(${Math.random()<.5?'0,0,0':'255,255,255'},.28)`;q.fillRect(R(0,128),R(0,40),1,R(14,40))}});sacTex.wrapS=THREE.RepeatWrapping;sacTex.repeat.set(3,1)}
 const mSac=new THREE.MeshStandardMaterial({color:linr(sac),roughness:.55,map:sacTex});
 const E=(geo,m,p,x=0,y=0,z=0)=>{const q=new THREE.Mesh(geo,m);q.castShadow=q.receiveShadow=true;q.position.set(x,y,z);p.add(q);return q},Gr=(p,x,y,z)=>{const q=new THREE.Group();q.position.set(x,y,z);p.add(q);return q};
