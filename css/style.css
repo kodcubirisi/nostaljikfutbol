@@ -1,0 +1,363 @@
+:root{--bg:#f3ead2;--ink:#23323b;--red:#b83227;--op:.6}
+body{margin:0;overflow:hidden;background:#222;color:var(--ink);font:14px "Trebuchet MS",sans-serif;touch-action:none;height:100vh}
+canvas{display:block}
+.box{position:fixed;background:rgba(243,234,210,var(--op));backdrop-filter:blur(2px);text-shadow:0 0 4px #fff8;border:3px solid var(--ink);border-radius:6px;padding:8px 12px}
+#hud{top:8px;left:8px;font-weight:bold}
+#msg{left:50%;bottom:150px;transform:translateX(-50%);width:min(440px,86vw);text-align:center;box-sizing:border-box}
+#panel{left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,86vw);max-height:80vh;overflow:auto;text-align:center}
+button{font:bold 14px "Trebuchet MS",sans-serif;background:rgba(255,255,255,calc(var(--op) + .15));border:2px solid var(--ink);border-radius:5px;padding:8px 12px;margin:3px;cursor:pointer}
+button.go{background:rgba(184,50,39,calc(var(--op) + .2));color:#fff}
+.bub{position:fixed;background:#fff;color:#111;border-radius:9px;padding:3px 8px;font-size:12px;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap}
+#joy{position:fixed;left:18px;bottom:24px;width:110px;height:110px;border-radius:50%;background:#fff5;border:2px solid #fff}
+#act{position:fixed;right:12px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#act button{padding:16px;border-radius:40px;user-select:none}
+#gear{position:fixed;right:8px;top:8px;z-index:5;background:#0003;color:#fff;border-color:#fff8;font-size:22px}
+#set{right:8px;top:66px;z-index:5;display:flex;flex-direction:column;max-height:65vh;overflow:auto}
+#set[hidden],#act[hidden]{display:none}
+#hud{max-width:calc(100vw - 110px)}
+input{font:16px sans-serif;padding:8px;border:2px solid var(--ink);border-radius:5px;width:70%}
+@media(orientation:portrait){#act{display:flex;flex-direction:column}#msg{bottom:200px}}
+@media(max-height:500px){#msg{bottom:8px;width:44vw}#joy{bottom:8px}#panel{max-height:92vh}}
+
+#msg{border:0;border-radius:18px;border-left:7px solid var(--red);padding:12px 18px;font-weight:bold;font-size:15px;box-shadow:0 8px 24px #0005}
+#panel{border-radius:18px;padding:16px 22px 20px;box-shadow:0 16px 48px #0007;border-top:10px solid var(--red)}
+#panel h2,#panel h3{margin:6px 0 10px;color:var(--red);text-shadow:0 1px #fff}
+.bub{background:rgba(255,255,255,calc(var(--op) + .25));border:2px solid var(--ink);border-radius:14px;padding:5px 11px;font-size:13px;box-shadow:0 3px 8px #0004;margin-top:-8px;animation:pop .18s ease-out}
+.bub::after{content:'';position:absolute;left:50%;bottom:-7px;width:10px;height:10px;margin-left:-5px;background:#fffd;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.bub b{margin-right:5px}
+@keyframes pop{from{opacity:0;scale:.6}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}}
+/* mesaj pencereleri: emaye tabela, defter sayfası, kara tahta, çizgi roman balonu */
+#msg{background:rgba(28,72,118,calc(var(--op) + .2));color:#fff;text-shadow:0 1px 2px #000a;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 4px #1c4876,0 10px 26px #0006;font:bold 17px Georgia,serif;padding:13px 20px;animation:pop .22s ease-out}
+#panel,#set{border:0;border-radius:6px 18px 18px 6px;background:linear-gradient(90deg,transparent 30px,#c0392b99 30px 32px,transparent 32px),repeating-linear-gradient(transparent 0 25px,#3b76a84d 25px 26px),rgba(255,250,232,calc(var(--op) + .1));box-shadow:0 18px 50px #0008,inset 7px 0 0 #7a2e22}
+#panel{padding:18px 24px 20px 42px}
+#set{padding:12px 14px 12px 40px}
+#panel h2,#panel h3{font-family:Georgia,serif;font-size:25px;color:#8e241b}
+#panel button,#set button{border-radius:22px;box-shadow:0 3px 0 var(--ink);padding:9px 16px;margin:5px}
+#panel button:hover,#set button:hover{translate:0 -2px;box-shadow:0 5px 0 var(--ink)}
+#panel button:active,#set button:active{translate:0 2px;box-shadow:0 1px 0 var(--ink)}
+#hud{background:rgba(30,66,48,calc(var(--op) + .2));color:#fff;text-shadow:0 1px 2px #000;border:5px solid #8a5a2b;border-radius:8px;font:bold 15px Georgia,serif;box-shadow:0 6px 16px #0006}
+.bub{border:2px solid #222;border-radius:18px;font:bold 13px "Trebuchet MS",sans-serif;padding:4px 12px}
+.bub b{display:inline-block;margin:0 6px 0 -7px;padding:1px 8px;border-radius:12px;background:currentColor}
+.bub b span{color:#fff}
+
+/* === MAHALLE MACI '95 / premium visual refresh === */
+:root{
+  --ink:#172b27;--cream:#fff5df;--red:#d94b35;--blue:#3479b9;
+  --gold:#f5c45b;--glass:rgba(16,31,29,.78);
+}
+body{font-family:Inter,"Trebuchet MS",sans-serif;background:#101b20}
+canvas{outline:none}
+.box{backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25)}
+#hud{
+  top:18px;left:18px;max-width:min(620px,calc(100vw - 105px));
+  padding:13px 18px;border:1px solid #ffffff55;border-radius:17px;
+  background:linear-gradient(135deg,rgba(15,45,37,.94),rgba(20,34,42,.84));
+  box-shadow:0 12px 35px #0006, inset 0 1px #ffffff25;
+  color:#fff8e9;font:800 15px/1.5 Inter,"Trebuchet MS",sans-serif;
+  letter-spacing:.2px;text-shadow:0 2px 5px #0008;
+}
+#msg{
+  bottom:clamp(120px,17vh,180px);width:min(520px,88vw);
+  padding:14px 22px;border:1px solid #ffffffaa;border-radius:16px;
+  background:linear-gradient(110deg,rgba(23,55,49,.96),rgba(30,75,104,.94));
+  box-shadow:0 14px 38px #0007,0 0 0 5px #ffffff20;
+  color:#fff;font:700 16px/1.45 Inter,"Trebuchet MS",sans-serif;
+  letter-spacing:.15px;
+}
+#panel{
+  width:min(540px,calc(100vw - 34px));max-height:min(84vh,760px);
+  box-sizing:border-box;padding:30px 32px 28px;
+  border:1px solid #fff9;border-radius:26px;
+  background:
+    radial-gradient(ellipse at 90% 0%,#f7cf7c55,transparent 42%),
+    linear-gradient(145deg,rgba(255,250,235,.98),rgba(246,232,201,.97));
+  box-shadow:0 30px 90px #0009,0 0 0 8px #172b2730,inset 0 1px #fff;
+  color:#273a35;text-align:center;
+}
+#panel:before{content:"MAHALLE • İSTANBUL • 1995";display:block;margin:0 auto 13px;color:#a66a37;font-size:10px;font-weight:900;letter-spacing:3px}
+#panel h2{font:900 clamp(29px,6vw,43px)/1.02 Georgia,serif;letter-spacing:-1.5px;color:#b83b2b;margin:7px 0 12px;text-shadow:0 2px #fff}
+#panel h3{font:900 25px Georgia,serif;color:#a9362a;margin:8px 0 13px}
+#panel p{font:500 14px/1.65 Inter,"Trebuchet MS",sans-serif;color:#45534c;margin:12px 0}
+#panel input{box-sizing:border-box;width:min(300px,100%);padding:13px 16px;border:1.5px solid #c8b99a;border-radius:13px;background:#fffdf7;color:#243b32;box-shadow:inset 0 2px 5px #60451a12}
+#panel button,#set button{
+  position:relative;border:0;border-radius:13px;padding:12px 17px;margin:5px;
+  background:linear-gradient(180deg,#fffdf5,#eee2c7);color:#243a32;
+  font:800 13px Inter,"Trebuchet MS",sans-serif;letter-spacing:.15px;
+  box-shadow:0 4px 0 #b9a989,0 7px 15px #3d30201c;transition:transform .16s,box-shadow .16s,filter .16s;
+}
+#panel button:hover,#set button:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 6px 0 #b9a989,0 12px 20px #3d302022}
+#panel button:active,#set button:active{transform:translateY(2px);box-shadow:0 1px 0 #b9a989}
+#panel button:first-child{background:linear-gradient(135deg,#df5b40,#b82f2b);color:white;box-shadow:0 4px 0 #862b25,0 8px 18px #9f342b35}
+#gear{
+  top:18px;right:18px;width:48px;height:48px;padding:0;border:1px solid #ffffff70;border-radius:15px;
+  background:rgba(20,40,38,.78);color:#fff;font-size:21px;
+  box-shadow:0 8px 24px #0005;backdrop-filter:blur(12px);transition:.2s;
+}
+#gear:hover{transform:rotate(25deg);background:#244b42}
+#set{
+  top:76px;right:18px;min-width:210px;max-width:calc(100vw - 36px);
+  padding:14px;border:1px solid #ffffff66;border-radius:18px;
+  background:linear-gradient(145deg,rgba(20,42,39,.96),rgba(28,48,57,.94));
+  box-shadow:0 18px 45px #0008;color:white;gap:5px;
+}
+#set button{width:100%;margin:3px 0;background:#ffffff12;color:#fff;border:1px solid #ffffff20;box-shadow:none;text-align:left}
+#set button:hover{background:#ffffff25;box-shadow:none}
+#set label{display:block;color:#fff;padding:10px 4px;font-size:12px}
+#joy{
+  left:22px;bottom:24px;width:116px;height:116px;border:1px solid #ffffff9c;
+  background:radial-gradient(circle,#ffffff25 0 28%,#ffffff0d 29% 58%,#102d2c70 59%);
+  box-shadow:0 8px 28px #0005,inset 0 0 0 7px #ffffff13;
+  backdrop-filter:blur(8px);
+}
+#joy:after{content:"";position:absolute;inset:35px;border-radius:50%;border:1px solid #ffffff70;background:#ffffff20;pointer-events:none}
+#act{right:22px;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:flex-end}
+#act button{
+  min-width:70px;min-height:62px;padding:12px 16px;border:1px solid #ffffff99;
+  border-radius:20px;background:rgba(19,49,53,.82);color:#fff;
+  font:900 13px Inter,"Trebuchet MS",sans-serif;box-shadow:0 9px 25px #0005;
+  backdrop-filter:blur(10px);transition:transform .12s,filter .12s;
+}
+#act button.go{min-width:88px;min-height:78px;border:1px solid #ffb2a0;background:linear-gradient(145deg,#ed6948,#bd302c);font-size:15px;box-shadow:0 9px 25px #7d241f66}
+#act button:active{transform:scale(.94);filter:brightness(1.2)}
+.bub{border:1px solid #fff;border-radius:15px;background:#fff8e9;color:#253b34;padding:7px 12px;font:800 12px Inter,"Trebuchet MS",sans-serif;box-shadow:0 8px 20px #0004}
+.bub b{background:#263d35;color:#fff!important;border-radius:9px;padding:2px 7px;margin-right:5px}
+@media(orientation:portrait){
+ #act{flex-direction:row;right:18px;bottom:22px}
+ #act button{min-width:62px;min-height:58px}
+ #act button.go{min-width:78px;min-height:72px}
+ #msg{bottom:175px}
+}
+@media(max-width:600px){
+ #hud{top:10px;left:10px;padding:9px 12px;font-size:12px;max-width:calc(100vw - 82px)}
+ #gear{top:10px;right:10px;width:42px;height:42px}
+ #set{top:60px;right:10px}
+ #joy{left:13px;bottom:15px;width:104px;height:104px}
+ #act{right:13px;bottom:15px;gap:7px}
+ #panel{padding:25px 19px 22px;border-radius:21px}
+ #panel p{font-size:13px}
+ #msg{bottom:160px;font-size:14px}
+}
+@media(max-height:500px){
+ #panel{max-height:94vh;padding:15px 22px}
+ #panel:before{margin-bottom:5px}
+ #panel h2{font-size:28px}
+ #msg{bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+/* ===== PREMIUM ART DIRECTION / FINAL OVERRIDES ===== */
+:root{
+  --op:1;
+  --lux-ink:#172923;
+  --lux-paper:#fff8e9;
+  --lux-gold:#e8bd69;
+  --lux-red:#c94b38;
+  --lux-line:rgba(255,255,255,.22);
+}
+html,body{width:100%;height:100%;background:#101c20}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+canvas{
+  filter:saturate(1.12) contrast(1.035);
+  image-rendering:auto;
+}
+.box{backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35)}
+#hud{
+  display:block;
+  top:clamp(12px,2.2vh,24px);left:clamp(12px,2.2vw,26px);
+  padding:13px 19px 14px;
+  border:1px solid rgba(238,213,163,.42);
+  border-radius:17px;
+  background:linear-gradient(125deg,rgba(12,35,29,.94),rgba(17,39,47,.88));
+  box-shadow:0 16px 42px #0007,inset 0 1px 0 #fff2,0 0 0 1px #07171366;
+  color:#fff5df;font-size:clamp(11px,1.15vw,14px);line-height:1.65;
+  letter-spacing:.25px;text-shadow:0 2px 8px #0009;
+}
+#hud:before{
+  content:"MAHALLE LİGİ  •  SEZON 1995";
+  display:block;margin-bottom:5px;color:#e8bd69;
+  font-size:9px;font-weight:900;letter-spacing:2.5px;
+}
+#msg{
+  bottom:clamp(125px,18vh,190px);
+  width:min(560px,88vw);padding:15px 22px;
+  border:1px solid rgba(255,255,255,.5);border-radius:18px;
+  background:linear-gradient(115deg,rgba(14,43,36,.97),rgba(26,67,81,.95));
+  box-shadow:0 18px 50px #0008,0 0 0 5px #ffffff14,inset 0 1px #fff3;
+  color:#fff9ed;font-size:clamp(13px,1.4vw,16px);line-height:1.5;
+  letter-spacing:.15px;text-align:center;
+}
+#panel{
+  width:min(570px,calc(100vw - 30px));max-height:min(86vh,790px);
+  box-sizing:border-box;padding:clamp(23px,4vw,38px);
+  overflow:auto;border:1px solid #fff9;border-radius:27px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(232,189,105,.27),transparent 38%),
+    radial-gradient(ellipse at 0% 100%,rgba(201,75,56,.09),transparent 45%),
+    linear-gradient(145deg,#fffaf0 0%,#f3e8d0 100%);
+  box-shadow:0 35px 100px #000a,0 0 0 1px #fff3,inset 0 1px 0 #fff;
+  color:#263a31;
+}
+#panel:before{
+  content:"İSTANBUL  /  MAHALLE SAHASI  /  1995";
+  display:block;margin:0 auto 17px;color:#a77b3f;
+  font-size:9px;font-weight:950;letter-spacing:3px;
+}
+#panel h2{
+  margin:8px 0 14px;color:#a83b2e;
+  font:900 clamp(31px,6vw,49px)/.99 Georgia,"Times New Roman",serif;
+  letter-spacing:-1.7px;text-shadow:0 2px 0 #fff;
+}
+#panel h3{color:#a83b2e;font:900 clamp(22px,4vw,29px)/1.1 Georgia,serif}
+#panel p{max-width:450px;margin:13px auto;color:#59665a;font-size:14px;line-height:1.75}
+#panel button{
+  min-height:43px;padding:12px 19px;margin:6px 4px;
+  border:1px solid #d8c7a5;border-radius:13px;
+  background:linear-gradient(180deg,#fffef9,#eee2c8);
+  color:#263b31;font-size:13px;font-weight:850;letter-spacing:.15px;
+  box-shadow:0 3px 0 #c6b18a,0 9px 20px #49371b18;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+#panel button:hover{transform:translateY(-3px);filter:brightness(1.035);box-shadow:0 6px 0 #c6b18a,0 14px 24px #49371b25}
+#panel button:active{transform:translateY(1px);box-shadow:0 1px 0 #c6b18a}
+#panel button:first-child{
+  border-color:#a83a2e;background:linear-gradient(135deg,#df684b,#b63830);
+  color:#fff;box-shadow:0 4px 0 #842d27,0 10px 24px #a43c303d;
+}
+#panel input{
+  width:min(330px,100%);min-height:46px;box-sizing:border-box;
+  border:1px solid #d4c4a4;border-radius:13px;background:#fffdf8;
+  padding:12px 15px;color:#253a31;outline:none;
+}
+#panel input:focus{border-color:#bd784b;box-shadow:0 0 0 4px #bd784b20}
+#gear{
+  top:clamp(12px,2.2vh,24px);right:clamp(12px,2.2vw,26px);
+  width:48px;height:48px;padding:0;border:1px solid #ffffff55;border-radius:16px;
+  background:linear-gradient(145deg,rgba(25,53,47,.95),rgba(16,34,39,.92));
+  color:#fff;font-size:21px;box-shadow:0 12px 30px #0006;
+}
+#gear:hover{transform:translateY(-2px) rotate(18deg);border-color:#e8bd69}
+#set{
+  top:78px;right:clamp(12px,2.2vw,26px);min-width:225px;
+  padding:13px;border:1px solid #ffffff38;border-radius:19px;
+  background:linear-gradient(145deg,rgba(13,35,31,.97),rgba(22,44,53,.97));
+  box-shadow:0 22px 55px #0009;color:#fff;
+}
+#set button{
+  width:100%;min-height:39px;margin:3px 0;padding:10px 13px;
+  border:1px solid #ffffff1d;border-radius:11px;background:#ffffff0d;
+  color:#fff;text-align:left;box-shadow:none;
+}
+#set button:hover{transform:translateX(3px);background:#ffffff1b;box-shadow:none}
+#set label{padding:10px 5px;color:#f5e9d1;font-size:12px;line-height:1.8}
+#set input{accent-color:#e8bd69}
+#joy{
+  left:clamp(14px,2.2vw,25px);bottom:clamp(15px,2.6vh,28px);
+  width:116px;height:116px;border:1px solid #ffffff8a;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#ffffff27 0 22%,#ffffff0c 23% 58%,#0c292a9c 59%);
+  box-shadow:0 12px 32px #0006,inset 0 0 0 7px #ffffff12,inset 0 0 25px #0003;
+  backdrop-filter:blur(12px);
+}
+#joy:before{content:"";position:absolute;inset:34px;border:1px solid #ffffff68;border-radius:50%;background:linear-gradient(145deg,#ffffff2a,#ffffff08);pointer-events:none}
+#joy:after{content:"HAREKET";position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#ffffffa8;font-size:8px;font-weight:900;letter-spacing:2px;pointer-events:none}
+#act{right:clamp(14px,2.2vw,25px);bottom:clamp(15px,2.6vh,28px);gap:10px;align-items:flex-end}
+#act button{
+  min-width:72px;min-height:62px;padding:12px 15px;
+  border:1px solid #ffffff72;border-radius:18px;
+  background:linear-gradient(145deg,rgba(24,57,57,.96),rgba(13,35,43,.96));
+  color:#fff;font-size:12px;font-weight:900;letter-spacing:.35px;
+  box-shadow:0 11px 28px #0007,inset 0 1px #fff2;
+  backdrop-filter:blur(12px);transition:transform .12s,filter .12s;
+}
+#act button.go{
+  min-width:91px;min-height:78px;border-color:#ffc0a3;
+  background:linear-gradient(145deg,#ef7952,#bd382e);
+  color:white;font-size:14px;box-shadow:0 12px 30px #8b2b2477,inset 0 1px #fff5;
+}
+#act button:active{transform:scale(.94);filter:brightness(1.2)}
+.bub{
+  padding:7px 12px;border:1px solid #fff;border-radius:15px;
+  background:linear-gradient(180deg,#fffdf5,#f4e8d1);color:#243a31;
+  font:850 12px/1.2 Inter,system-ui,sans-serif;
+  box-shadow:0 8px 22px #0005;
+}
+.bub b{background:#29483d;color:#fff!important;border-radius:8px;padding:3px 7px}
+button:focus-visible{outline:3px solid #f0c56e;outline-offset:3px}
+@media(max-width:600px){
+ #hud{top:9px;left:9px;padding:9px 12px;max-width:calc(100vw - 76px);font-size:11px}
+ #hud:before{font-size:8px;letter-spacing:1.8px}
+ #gear{top:9px;right:9px;width:42px;height:42px}
+ #set{top:60px;right:9px;min-width:205px}
+ #joy{left:12px;bottom:13px;width:100px;height:100px}
+ #act{right:12px;bottom:13px;gap:6px}
+ #act button{min-width:59px;min-height:55px;padding:9px 10px;font-size:11px}
+ #act button.go{min-width:73px;min-height:68px;font-size:12px}
+ #msg{bottom:145px;width:90vw;padding:11px 14px}
+ #panel{padding:24px 17px;border-radius:21px}
+}
+@media(orientation:portrait){#act{flex-direction:row}#msg{bottom:155px}}
+@media(max-height:500px){
+ #panel{max-height:94vh;padding:14px 20px}
+ #panel:before{margin-bottom:5px}
+ #panel h2{font-size:29px}
+ #msg{bottom:7px;width:min(520px,50vw);padding:8px 12px}
+ #joy{bottom:8px;width:88px;height:88px}
+ #act{bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+#hud{background:#1f4e79;color:#fff;text-shadow:none;border:3px solid #fff;outline:3px solid #1f4e79;border-radius:10px;margin:3px;box-shadow:0 6px 18px #0005}
+#joy{background:radial-gradient(#fff2 40%,#fff6);box-shadow:0 4px 14px #0004}
+#act button{box-shadow:0 5px 0 #23323b,0 8px 16px #0005}#act button:active{transform:translateY(4px);box-shadow:0 1px 0 #23323b}
+.box,.bub,#joy,#act{z-index:2}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 58%,#2a140855)}
+
+/* ── Her ekrana uyum ── */
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
+#joy,#act,#act button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+#hud{top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100vw - 128px);margin:0;padding:6px 12px;text-align:center;font:bold 13px "Trebuchet MS",sans-serif;letter-spacing:0}
+#hud:before{display:none}
+.skor{display:flex;gap:10px;align-items:center;justify-content:center}.skor b{font-size:22px;white-space:nowrap}
+.t{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;font-size:11px;padding:1px 7px;border-radius:5px;background:#b83227}.t.m{background:#2f7fd1}
+.alt{display:flex;gap:8px;align-items:center;justify-content:center;font-size:11px;margin-top:3px}
+.guc{width:64px;height:7px;background:#0006;border-radius:4px;overflow:hidden}.guc i{display:block;height:100%;background:#f2c14e}
+#gear{top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));width:44px;height:44px;padding:0;margin:0}
+#set{top:calc(60px + env(safe-area-inset-top,0px));max-height:calc(100% - 80px);overflow:auto}
+#panel{box-sizing:border-box;width:min(460px,calc(100vw - 20px));max-height:calc(100% - 20px);overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+#joy{width:clamp(96px,28vmin,140px);height:clamp(96px,28vmin,140px);left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#joy:before,#joy:after{display:none}
+#act{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));flex-direction:row;gap:10px}
+#act button,#act button.go{min-width:0;min-height:0;width:clamp(58px,17vmin,84px);height:clamp(58px,17vmin,84px);border-radius:50%;padding:0;margin:0;font-size:14px}
+#act button.go{width:clamp(70px,21vmin,100px);height:clamp(70px,21vmin,100px);font-size:17px}
+#msg{bottom:calc(clamp(96px,28vmin,140px) + 28px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100vw - 24px));box-sizing:border-box;font-size:14px;padding:9px 12px;pointer-events:none}
+@media(orientation:landscape) and (max-height:500px){#msg{bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 350px));min-width:200px;font-size:12px}
+#panel{padding:12px 18px}#panel:before{display:none}#panel h2{font-size:24px;margin:2px 0}#panel p{margin:6px 0;line-height:1.4}#hud .alt{margin-top:0}.skor b{font-size:18px}}
+#tam{position:fixed;z-index:5;top:calc(8px + env(safe-area-inset-top,0px));right:calc(60px + env(safe-area-inset-right,0px));width:44px;height:44px;margin:0;padding:10px;background:#0003;color:#fff;border:2px solid #fff8;border-radius:10px}
+#tam svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #000a)}
+#gear{background:#0003}
+#hud{left:calc(8px + env(safe-area-inset-left,0px));transform:none}
+#set .kalite{color:#fff;font-size:12px;padding:8px 4px}#set .kalite div{display:flex;gap:4px;margin-top:5px}
+#set .kalite button{flex:1;text-align:center;padding:8px 6px;margin:0}#set .kalite button[aria-pressed=true]{background:#f2c14e;color:#23323b}
+
+/* ── Oyuncu kartları, özellikler, kişi düğmesi ── */
+#kisi{position:fixed;z-index:5;top:calc(60px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));width:44px;height:44px;margin:0;padding:0;font-size:20px;background:#0003;color:#fff;border:2px solid #fff8;border-radius:10px}#kisi[hidden]{display:none}
+#set{z-index:6}
+#panel{z-index:7}#panel.genis{width:min(900px,calc(100vw - 20px));padding:18px 18px 16px}#panel.genis:before{display:none}
+#panel h4{margin:12px 0 6px;color:#354b40;font:800 15px Inter,"Trebuchet MS",sans-serif}
+#panel .kadro{max-width:none;margin:6px 0 10px;line-height:1.6}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(162px,46%),1fr));gap:9px;text-align:left}
+#panel .kart{position:relative;box-sizing:border-box;min-width:0;margin:0;padding:10px 11px;background:#fffdf6;color:#243a31;border:1.5px solid #d8c7a5;border-radius:12px;box-shadow:0 3px 0 #c6b18a;font:600 12px Inter,"Trebuchet MS",sans-serif;text-align:left;letter-spacing:0}
+#panel button.kart:hover,#panel button.kart:focus-visible{border-color:#b83830;background:#fff}
+.kart-ust{display:flex;gap:9px;align-items:center;margin-bottom:7px}.kart-ust span{min-width:0}.kart-ust strong{display:block;font-size:15px;overflow-wrap:anywhere}.kart-ust small{display:block;font-size:11px;color:#6d6a58;font-weight:600}
+.puan{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#1f4e79;color:#fff;font-size:16px}
+.oz{display:grid;grid-template-columns:52px 1fr auto;gap:6px;align-items:center;line-height:1.45}.oz i{height:6px;background:#e6dcc4;border-radius:3px;overflow:hidden}.oz u{display:block;height:100%}.oz b{min-width:18px;text-align:right;font-variant-numeric:tabular-nums}.oz em{font-style:normal;font-size:10px;margin-left:2px}
+.oz em.iyi{color:#1d7a42}.oz em.kotu{color:#b83227}
+.oneri{position:absolute;right:8px;top:-8px;background:#2f7d4f;color:#fff;font-size:10px;padding:2px 7px;border-radius:7px}
+.ozet{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:5px;font-size:9px;line-height:1.2}.ozet span{background:#0004;border-radius:4px;padding:2px 3px}.ozet b{display:block;font-size:12px;white-space:nowrap}.ozet .iyi b{color:#8ef0a8}.ozet .kotu b{color:#ffb0a2}
+.art{position:fixed;z-index:3;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;font:900 14px "Trebuchet MS",sans-serif;text-shadow:0 0 3px #000,0 1px 3px #000}.art.iyi{color:#7dff9f}.art.kotu{color:#ff9a88}
+@media(orientation:landscape) and (max-height:500px){#set{max-height:calc(100% - 70px)}.ozet b{font-size:11px}#panel.genis{padding:10px 14px}}
+#hud[hidden],#msg[hidden],#joy[hidden]{display:none!important}
+#panel button.kart:first-child{background:#fffdf6;color:#243a31;border-color:#d8c7a5;box-shadow:0 3px 0 #c6b18a}#panel button.kart:first-child:hover{border-color:#b83830;background:#fff}
+#panel.genis>div:last-child:not(:empty){position:sticky;bottom:-8px;text-align:center;margin-top:8px;pointer-events:none}#panel.genis>div:last-child button{pointer-events:auto}
+.bub.anne{z-index:4;font-size:14px;background:#ffe9a8;border:2px solid #b83227}
