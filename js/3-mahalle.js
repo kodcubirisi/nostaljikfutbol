@@ -10,8 +10,8 @@ for(const x of[-10.3,-7.7]){person(pick([0x6b705c,0x7f5539]),0x333333,x,-9,.95).
 box(1.2,.1,.8,0x8a5a2b,-9,1,-9);box(.15,1,.15,0x553311,-9,.5,-9);box(.8,.05,.55,0x3b1f0e,-9,1.08,-9);const dice=box(.1,.1,.1,0xffffff,-9,1.16,-9);
 for(const x of[-5.6,4.2,9,16])person(pick(cols),0x333344,x,-9.2);
 const cust=[0,1].map(i=>person(pick(cols),0x22334a,-18+i*27,-9.8));
-box(3,5,3,0xdcd6c8,21,2.5,-4);ball3(1.9,0x6c8a9a,21,5,-4);box(.8,15,.8,0xe8e2d4,21,7.5,0);const tip=new THREE.Mesh(new THREE.ConeGeometry(.6,2,8),M(0x55707f));tip.position.set(21,16,0);scene.add(tip);
-const rings=[9,12].map(y=>box(1.6,.3,1.6,0xbbb5a5,21,y,0)),lamps=[];
+box(3,5,3,0xdcd6c8,25.4,2.5,-7.8);ball3(1.9,0x6c8a9a,25.4,5,-7.8);box(.8,15,.8,0xe8e2d4,23,7.5,-7.4);const tip=new THREE.Mesh(new THREE.ConeGeometry(.6,2,8),M(0x55707f));tip.position.set(23,16,-7.4);scene.add(tip);
+const rings=[9,12].map(y=>box(1.6,.3,1.6,0xbbb5a5,23,y,-7.4)),lamps=[];
 for(const x of[-15,-4.6,15]){box(.15,5,.15,0x2f3b35,x,2.5,-8);const b=ball3(.3,0x888877,x,5.1,-8),l=new THREE.PointLight(0xffc870,0,16);l.position.set(x,4.8,-7.5);scene.add(l);lamps.push({b,l})}
 
 // karşı sıra evler, dükkânlar, direkler
@@ -44,7 +44,7 @@ const m=new THREE.Mesh(geo,[M(0xd8c7a4),new THREE.MeshStandardMaterial({map:kire
 for(const x of[-2.5,2.8]){const b=box(.5,1.1,.5,0x9a4a35,r.position.x+x,r.position.y+1.1,r.position.z-.4,p);if(list)list.push(b)}}
 const isRoof=m=>m.geometry&&m.geometry.parameters&&m.geometry.parameters.width==9;
 north.filter(isRoof).forEach(r=>cati(r,north,scene));south.children.filter(isRoof).forEach(r=>cati(r,null,south));
-box(120,.04,2.8,0xc2b8a8,0,.02,-9.6);box(120,.14,.22,0xddd6c8,0,.07,-8.15);box(120,.04,1,0xc2b8a8,0,.02,13.4);
+box(120,.04,2.8,0xc2b8a8,0,.02,-9.6);const eskiKaldirim=box(120,.14,.22,0xddd6c8,0,.07,-8.15);box(120,.04,1,0xc2b8a8,0,.02,13.4);
 function yaprak(r){const g=new THREE.SphereGeometry(r,18,14),p=g.attributes.position,v=new V();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const k=1+.16*Math.sin(v.x*9/r+v.y*5/r)*Math.sin(v.z*8/r+v.y*7/r)+.09*Math.sin(v.x*21/r)*Math.sin(v.y*19/r+v.z*17/r);v.multiplyScalar(k);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g}
-for(const[x,z]of[[-22.6,-8.8],[24.2,-8.8],[-25,11],[25,11],[-22,2],[-24,-3],[-17,3],[17,3]]){cyl(.18,.28,2.8,0x5f4630,x,1.4,z);for(let i=0;i<13;i++){const m=new THREE.Mesh(yaprak(R(.55,1.05)),new THREE.MeshStandardMaterial({color:linr(pick([0x5a8f3c,0x6fa046,0x4a7f38])),roughness:.95}));m.position.set(x+R(-1.1,1.1),R(2.8,4.7),z+R(-1.1,1.1));m.castShadow=true;m.yap=true;scene.add(m)}}
+for(const[x,z]of[[-22.6,-8.8],[29.5,-7.6],[-27.5,7.4],[24.6,7.6],[-36,7.4],[-28.5,-7.4],[-16,6.9],[16,6.9],[38,7.4],[-40,-7.4],[41,-7.4]]){cyl(.18,.28,2.8,0x5f4630,x,1.4,z);for(let i=0;i<13;i++){const m=new THREE.Mesh(yaprak(R(.55,1.05)),new THREE.MeshStandardMaterial({color:linr(pick([0x5a8f3c,0x6fa046,0x4a7f38])),roughness:.95}));m.position.set(x+R(-1.1,1.1),R(2.8,4.7),z+R(-1.1,1.1));m.castShadow=true;m.yap=true;scene.add(m)}}
 ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.shadowMap.type=THREE.PCFSoftShadowMap;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;

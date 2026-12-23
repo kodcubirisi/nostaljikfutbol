@@ -28,7 +28,7 @@ const bac=[],ant=[];for(const e of L){const c=Math.cos(e[6]||0),s=Math.sin(e[6]|
 seri(evGeo,M(0x9a4a35),bac);seri(evGeo,M(0x70757a),ant)}
 const G_bati=new THREE.Group(),G_dogu=new THREE.Group(),G_guney=new THREE.Group(),G_kuzey=new THREE.Group(),G_uzak=new THREE.Group();scene.add(G_bati,G_dogu,G_guney,G_kuzey,G_uzak);
 {const by=()=>R(6.4,9.2);
-for(const s of[-1,1]){const L=[],g=s<0?G_bati:G_dogu;for(const x of[31,41,51])for(const z of[-3.5,13,21.5,30])L.push([s*x,0,z+(x==41?.6:0),7.6,by(),6.6,-s*Math.PI/2]);evler(g,L)
+for(const s of[-1,1]){const L=[],g=s<0?G_bati:G_dogu;for(const x of[31.4,41,51])for(const z of[14.2,21.8,30.3])L.push(z<15?[s*x,0,z,8.6,by(),6.6,Math.PI]:[s*x,0,z+(x==41?.6:0),7.6,by(),6.6,-s*Math.PI/2]);for(const z of[-4.6,4.6])L.push([s*69,0,z,9,by(),6.6,-s*Math.PI/2]);evler(g,L)
 const K=[];for(const x of(s<0?[36,45,54]:[27.2,36,45,54]))K.push([s*x,0,-13.2,8.5,by(),4.4,0]);evler(G_kuzey,K)}
 const L=[];for(let r=0;r<3;r++)for(let x=-45;x<=45;x+=9)L.push([x+(r%2)*4.5,r*2.2,27+r*9.5,8.2,by(),6,Math.PI]);evler(G_guney,L);
 for(let r=0;r<3;r++)box(120,2.2*r+.1,9.5,0x8f8371,0,1.1*r,27+r*9.5+1,G_guney)}

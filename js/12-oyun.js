@@ -3,8 +3,8 @@ function burst(f,d,v,type='lowpass',att=.005){if(!ac)return;const b=ac.createBuf
 let stepT=0,tgt=null,fast=false,moving=false,stam=1,lastTap=0;
 const mark=new THREE.Mesh(new THREE.RingGeometry(.3,.45,24),new THREE.MeshBasicMaterial({color:0xffffff}));mark.rotation.x=-Math.PI/2;mark.position.y=.05;mark.visible=false;scene.add(mark);
 const lampsCar=[];
-const bv=new V(),car={g:new THREE.Group(),on:false,t:14,h:0};
-car.g=makeCar(0xb3221f);scene.add(car.g);car.g.position.set(-40,0,5);
+// car: müziği çalan aracı ve sıradaki aracın süresini tutar; trafik 11e-sokak.js içindedir
+const bv=new V(),car={g:new THREE.Group(),on:false,t:9,h:0};
 let score=[0,0],state='wait',clock=0,pause=0,lastTeam=0,wet=0,dusk=0,event=18,foulT=8;
 const mom=person(0x8e5572,0x5d4a66,-14,-9.6,1,{kadin:true,atki:'#e2c07a'});mom.g.visible=false;let visit=null;
 
@@ -34,11 +34,11 @@ const head=mat(0xfff6d0,.2,.2),tail=mat(0xc01818,.2,.3);lampsCar.push({head,tail
 for(const z of[-.6,.6]){B(.08,.2,.3,head,1.93,.75,z);B(.08,.2,.36,tail,-1.9,.76,z);B(.08,.08,.14,mat(0xff9a20),-1.9,.62,z*1.15)}
 B(.02,.8,.02,chrome,-1.5,1.4,.6).rotation.z=.25;
 g.userData.wheels=wheels;return g}
-const parked=[-9,8].map((x,i)=>{const g=makeCar(i?0x1f5f99:0xe2c14a);g.position.set(x,0,12.3);scene.add(g);return g});
+const parked=[-9,8].map((x,i)=>{const g=i?aracYap('kamyonet','#1f5f99'):aracYap('araba',0xe2c14a);g.position.set(x,0,EN<6?8.95:12.3);scene.add(g);return g});
 function wound(k,big){const s=big?.11:.06,add=(p,y)=>{const w=ball3(s,0xa81818,0,y,.1,p);w.scale.z=.3;(k.wounds=k.wounds||[]).push(w)};add(pick(k.legs),-.45);if(big)add(pick(k.arms),-.35)}
 function fall(k){if(kids.some(o=>o.down>0))return;k.down=2.5;k.g.rotation.x=-1.45;k.g.position.y=.16;k.legs[0].rotation.x=-.5;k.diz[0].rotation.x=1;k.arms.forEach((a,i)=>a.rotation.z=i?1.1:-1.1);yuk(k,'tek',-1);tone(90,.25,'sine',.2,40);const r=Math.random();if(r<.3){say(k,'Ah! Bir şey yok, devam!',true)}else if(r<.75){wound(k,false);say(k,'Dizim sıyrıldı!',true)}else if(!hurt){wound(k,true);hurt={k,done:false};say(k,'Ayy, dizim kanıyor!',true)}}
 function chant(k){const n=k.name,long=n+n.slice(-1).repeat(5)+'!';say(k,pick([long,long,'Mbappeeeee!','Messiiiiii!','Arda Güleeeeer!']),true)}
-function kickoff(){kareler.length=0;parked.forEach(p=>p.visible=Math.random()<.6);tgt=null;for(const k of kids){stand(k);const d=k.team?1:-1;k.g.position.set(d*(k.gk?12.3:k.i?3+k.i*1.6:2),0,k.gk||!k.i?0:Math.max(-6.3,Math.min(6.3,(k.i-k.n/2)*3.4)))}sutIz=pasIz=asist=null;ball.position.set(0,.3,0);bv.set(0,0,0);owner=recv=null;state='play'}
+function kickoff(){kareler.length=0;parked.forEach(p=>p.visible=Math.random()<.6);tgt=null;for(const k of kids){stand(k);const d=k.team?1:-1;k.g.position.set(d*(k.gk?12.3:k.i?3+k.i*1.6:2),0,k.gk||!k.i?0:Math.max(.7-EN,Math.min(EN-.7,(k.i-k.n/2)*3.4*EN/7)))}sutIz=pasIz=asist=null;ball.position.set(0,.3,0);bv.set(0,0,0);owner=recv=null;state='play'}
 function shoot(k,tx,tz,p,g){owner=recv=pasIz=null;k.vur=.32;if(k.gk)sutIz=null;else{const h=k==me?0:(1-k.o.sut/100)*2.6;const fz=yetVar(k,'fuze');tz+=R(-h,h)*(fz?.25:1)*(k.team?ZR().sut:1);p*=.74+k.o.sut/260;if(fz){p*=1.3;yetBitir(k);burst(300,.4,.6);say(k,'FÜZEEE!',true)}sutIz={k,t:clock,g:g||0,fuze:fz};if(Math.abs(tz)<9&&(k.team?-1:1)*ball.position.x>-4){if(clock-(ist.son||-9)>.8)ist.sut[k.team]++;ist.son=clock;if((k.team?-1:1)*ball.position.x>2)anlat('vurus',{ad:k.name},2.5)}}const d=new V(tx-ball.position.x,0,tz-ball.position.z).normalize();bv.copy(d.multiplyScalar(p*(1-wet*.45)));bv.y=(g!=null?1.4+g*3.4:p>10?R(2,4):0)*(1-wet);k.cd=.6;lastTeam=k.team;tone(150,.14,'sine',.3,45);burst(1800,.07,.25);sutTozu(p);if(p>19&&!k.gk)costurma(.35);
 if(Math.random()<.02&&!k.torn&&state=='play'){k.torn=true;const sh=k.shoes[1];sh.material=sh.material.clone();sh.material.color.set(0x3a2a1a);sh.children[0].rotation.x=.35;sh.children[0].position.y=-.17;beginShoeBreak(k)}}
 function kick(pass,g=.3){istek(pass?'pas':'sut',g)}
@@ -85,7 +85,7 @@ onkeydown=e=>{if(e.target.tagName=='INPUT')return;if(e.target.tagName=='BUTTON'&
 const cv=ren.domElement;let press=null;
 cv.onpointerdown=e=>{window.focus();if(state=='sahne')basildi=true;try{cv.setPointerCapture(e.pointerId)}catch(h){}ptr.set(e.pointerId,[e.clientX,e.clientY]);press=ptr.size==1?{x:e.clientX,y:e.clientY,t:performance.now()}:null};
 cv.onpointercancel=e=>ptr.delete(e.pointerId);
-cv.onpointerup=e=>{ptr.delete(e.pointerId);const n=performance.now();if(!me||state!='play'||!press||n-press.t>450||Math.hypot(e.clientX-press.x,e.clientY-press.y)>14)return;const ray=new THREE.Raycaster(),hit=new V();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);if(!ray.ray.intersectPlane(new THREE.Plane(new V(0,1,0),0),hit))return;hit.x=Math.max(-14,Math.min(14,hit.x));hit.z=Math.max(-8,Math.min(8,hit.z));fast=n-lastTap<350;lastTap=n;tgt=hit;mark.position.set(hit.x,.05,hit.z);mark.material.color.set(fast?0xff7a00:0xffffff)};
+cv.onpointerup=e=>{ptr.delete(e.pointerId);const n=performance.now();if(!me||state!='play'||!press||n-press.t>450||Math.hypot(e.clientX-press.x,e.clientY-press.y)>14)return;const ray=new THREE.Raycaster(),hit=new V();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);if(!ray.ray.intersectPlane(new THREE.Plane(new V(0,1,0),0),hit))return;hit.x=Math.max(-14,Math.min(14,hit.x));hit.z=Math.max(-EN-1,Math.min(EN+1,hit.z));fast=n-lastTap<350;lastTap=n;tgt=hit;mark.position.set(hit.x,.05,hit.z);mark.material.color.set(fast?0xff7a00:0xffffff)};
 cv.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];if(kilit.acik){ptr.set(e.pointerId,n);return}if(ptr.size==2){const q=[...ptr].find(a=>a[0]!=e.pointerId)[1];dist*=Math.hypot(o[0]-q[0],o[1]-q[1])/(Math.hypot(n[0]-q[0],n[1]-q[1])||1)}else{yaw-=(n[0]-o[0])*.006;pit+=(n[1]-o[1])*.005}ptr.set(e.pointerId,n);clamp()};
 // kamera kilidi: açıkken sürükleme, iki parmak, tekerlek ve menü düğmeleri açıyı değiştirmez; yatay ve dikey ekran ayrı saklanır
 const kilit=depoOku('mm95-kilit',{acik:false,yat:null,dik:null}),kilitAd=()=>dikMi?'dik':'yat';
@@ -152,21 +152,21 @@ if(chase[0]&&chase[1]&&chase[0].g.position.distanceTo(chase[1].g.position)<1&&Ma
 chantT-=dt;const at=chase.find(k=>k&&k.g.position.distanceTo(ball.position)<1.5&&ball.position.x*(k.team?-1:1)>7);if(at&&chantT<0){chantT=9;if(Math.random()<.55)chant(at)}
 for(const k of kids){k.cd-=dt;const d=k.team?-1:1;if(k.down>0){k.down-=dt;if(hurt&&hurt.k==k&&!hurt.done)k.down=1;if(k.down<=0)stand(k);continue}
 if(ozelHareket(k,dt)){if(state!='play')break;continue}
-if(car.on&&!kapan&&Math.abs(car.g.position.x-k.g.position.x)<5&&k.g.position.z>3&&car.h>1.5&&k!=me){walk(k,k.g.position.x,2,4,dt);continue}
+if(k!=me&&!k.gk&&!kapan&&aracKac(k,dt))continue;
 if(k!=me&&!k.gk&&owner&&owner.team!=k.team&&!(k.kayCd>0)&&!kapan){const L=owner.g.position.distanceTo(k.g.position);if(L>1&&L<2.2&&Math.random()<dt*.16*(k.o.sav/60)){kay(k);continue}}
 if(k!=me&&owner==k&&!(k.calCd>0)&&yakin(k,k.team)<1.5&&Math.random()<dt*.9*(k.o.tek/70)){calim(k);continue}
 if(k!=me&&!k.gk&&!owner&&!kapan&&k.cd<=0&&ball.position.y>1.15&&ball.position.y<2.3&&Math.hypot(ball.position.x-k.g.position.x,ball.position.z-k.g.position.z)<.9&&Math.random()<dt*9){kafa(k,k.g.position.x*d>5);continue}
 if(k.gk){const B=ball.position,gx=-d*12.3,danger=Math.abs(B.x-gx)<6;kaleciGor(k,d,dt);
-if(kapan&&kapan.elde==k){if(!eldeAdim(k,dt))continue;kapan=null;B.set(k.g.position.x+d*.7,.5,k.g.position.z);k.cd=.7;if(k.team==0&&!(me.down>0)&&yakin(me,0)>2&&yolAcik(k,me)&&Math.random()<.65)pas(k,me);else shoot(k,d*4,R(-6,6),R(9,13));continue}
+if(kapan&&kapan.elde==k){if(!eldeAdim(k,dt))continue;kapan=null;B.set(k.g.position.x+d*.7,.5,k.g.position.z);k.cd=.7;if(k.team==0&&!(me.down>0)&&yakin(me,0)>2&&yolAcik(k,me)&&Math.random()<.65)pas(k,me);else shoot(k,d*4,R(-6,6)*EN/7,R(9,13));continue}
 if(!(k.dalis>0))walk(k,gx,Math.max(-1.8,Math.min(1.8,B.z)),sp(k)*(danger?.95:.55),dt);if(!(k.dalis>0))k.g.rotation.y=Math.atan2(B.x-k.g.position.x,B.z-k.g.position.z);
 if((k.cd<=0||sutIz&&sutIz.karar&&sutIz.k.team!=k.team)&&!kapan&&!(owner&&owner.team==k.team)&&B.y<2.1&&(sutIz&&sutIz.k.team!=k.team&&sutIz.karar!=null?sutIz.karar&&Math.abs(B.x-k.g.position.x)<.95:Math.hypot(B.x-k.g.position.x,B.z-k.g.position.z)<1.2)){const sut=sutIz&&sutIz.k.team!=k.team?sutIz.k:null,karar=sut?sutIz.karar:null;if(karar||Math.random()<.5+k.o.kal/210+(k.team?ZR().kal:ZR().bizkal)){if(sut){yuk(k,'kal',2);yuk(sut,'sut',-1);kurtarisYaz(k)}topAlindi(k);sutIz=null;if(sut){anlat(k.dalis>0?'ucus':'kurtar',{ad:k.name},3);say(k,pick(['Tuttum!','Bende!','Geçit yok!']),true);if(kornerCd<=0&&Math.random()<.25){say(k,'Çeldim!',true);k.cd=.6;korner(1-k.team);break}}
 eldeTut(k)}else k.cd=.8}}
 else if(k!=me){const B=ball.position,P=k.g.position;
 if(owner==k){k.tutma=(k.tutma||0)+dt;walk(k,d*11,P.z*.6,sp(k)*.95,dt);if(k.cd<=0){const m=hedef(k),ileri=m&&(m.g.position.x-P.x)*d>2;const bana=k.team==0&&!(me.down>0)&&yakin(me,0)>1.4&&me.g.position.x>P.x-6&&yolAcik(k,me);if(P.x*d>7&&!(bana&&me.g.position.x>5&&Math.random()<.45))shoot(k,d*13,R(-1.2,1.2),R(12,14.5));else if(bana&&k.tutma>.45&&Math.random()<dt*3.4)pas(k,me);else if(m&&(yakin(k,k.team)<2.2||ileri&&Math.random()<dt*2.5))pas(k,m)}}
-else if(owner&&owner.team==k.team)walk(k,Math.max(-11,Math.min(11,B.x+d*(k.i%2?5:8))),(k.i-k.n/2)*3.6,sp(k),dt);
+else if(owner&&owner.team==k.team)walk(k,Math.max(-11,Math.min(11,B.x+d*(k.i%2?5:8))),(k.i-k.n/2)*3.6*EN/7,sp(k),dt);
 else if(recv==k||k.team&&owner&&!owner.team&&ZR().cik>1&&ikinci(k,chase[1],dt)||chase[k.team]==k&&!(recv&&recv.team==k.team))walk(k,B.x,B.z,sp(k)*(recv==k?1.05:.9),dt);
-else walk(k,B.x*.6+d*(k.i%2?4:-5),(k.i-k.n/2)*3.5+1,sp(k)*.7,dt)}
-k.g.position.x=Math.max(-14,Math.min(14,k.g.position.x));k.g.position.z=Math.max(-8,Math.min(8,k.g.position.z))}
+else walk(k,B.x*.6+d*(k.i%2?4:-5),((k.i-k.n/2)*3.5+1)*EN/7,sp(k)*.7,dt)}
+k.g.position.x=Math.max(-14,Math.min(14,k.g.position.x));k.g.position.z=Math.max(-EN-1,Math.min(EN+1,k.g.position.z))}
 calma-=dt;if(owner&&owner.down>0)owner=null;
 for(const k of kids){if(k.gk||k.down>0||k.cd>0||kapan||k==owner||k.sersem>0||k.kay>0)continue;const kes=!owner&&pasIz&&pasIz.kesin&&clock-pasIz.t<2.2;if(kes&&k!=me)continue;if(kes?Math.hypot(k.g.position.x-ball.position.x,k.g.position.z-ball.position.z)>1.7||ball.position.y>2:k.g.position.distanceTo(ball.position)>.95||ball.position.y>1.2)continue;
 if(!owner){if(bv.length()>11&&k.team!=lastTeam&&Math.random()<.9)continue;topAlindi(k);owner=k;k.tutma=0;baski=0;recv=null;lastTeam=k.team}
@@ -176,7 +176,7 @@ if(owner){const r=owner.g.rotation.y;bv.set(0,0,0);B.set(owner.g.position.x+Math
 else if(!kapan){bv.y-=14*dt;B.addScaledVector(bv,dt)}
 if(B.y<.3){B.y=.3;bv.y=Math.abs(bv.y)>1.5?-bv.y*.65*(1-wet):0}
 bv.x*=1-dt*(SH().sur+wet);bv.z*=1-dt*(SH().sur+wet);ball.rotation.x+=bv.z*dt*3;ball.rotation.z-=bv.x*dt*3;
-if(Math.abs(B.z)>7&&!kapan&&!(!owner&&disOlay(bv.length()))){B.z=Math.sign(B.z)*7;bv.z*=-.8}
+if(Math.abs(B.z)>EN&&!kapan&&!(!owner&&disOlay(bv.length()))){B.z=Math.sign(B.z)*EN;bv.z*=-.8}
 if(Math.abs(B.x)>13&&state=='play'&&!kapan){if(Math.abs(B.z)<2){const t=B.x>0?0:1;if(Math.abs(B.z)>1.5||B.y>1.5||Math.random()<.07)dispute('gol',t,Math.abs(B.z)<1.75&&B.y<1.65,B);else{score[t]++;const atan=golOdul(t);say(atan||chase[t]||kaptan[t],'Gooool!',true);if(atan)note(`Gol! ${atan.name} (${AD(t)})`,3);burst(1200,2.2,.3,'bandpass',.4);golSonrasi(t,atan)}}else{if(sutIz&&clock-sutIz.t<2.5&&(B.x>0?0:1)==sutIz.k.team){yuk(sutIz.k,'sut',-1);anlat('kacti',{},1)}const d2=!owner&&disari();sutIz=null;if(!d2){const hu=B.x>0?0:1,g=kids.find(k=>k.gk&&k.team!=hu);if(!owner&&lastTeam==hu&&g&&!(g.down>0)){note('Aut! Kaleci başlatacak.',1.6);eldeTut(g)}else{B.x=Math.sign(B.x)*13;bv.x*=-.8}}}}}
 foulT-=dt;if(foulT<0&&state=='play'&&chase[0]&&chase[1]&&chase[0].g.position.distanceTo(chase[1].g.position)<.9){foulT=R(35,55);anlat('faul');dispute('faul',Math.random()<.5?0:1,null,ball.position)}
 if(Math.random()<dt*.22){const k=pick(kids);say(k,pick(['Pas ver!','Bana at!','Kaleci sensin!','Hadi oğlum!','Buradayım!']),true);if(Math.random()<.35)setTimeout(()=>say(pick(balc),pick(['Bağırmayın, hasta var!','Camı kırarsanız karışmam!','Başımız şişti evladım!'])),1200)}
@@ -184,10 +184,7 @@ event-=dt;if(event<0&&!visit){event=R(40,65);visit={t:0,s:Math.random()<.5};mom.
 if(state=='play'){doksanAdim(dt);if(!abiMac){donusAdim(dt);gazeteAdim(dt)}kirAdim(dt);isteAdim(dt);heyecan(dt);olayAdim(dt);yetAdim(dt);kareAl(dt)}if(state=='play'&&$('panel').hidden&&!kapan)olaylar(dt)}
 hakemAdim(dt);arkaAdim(dt);kardesAdim(dt);denizSesi(dt);seyAdim(dt);tozAdim(dt);ayakTozu(dt);if(state=='sahne')sahneAdim(dt);parcalar(dt);if(state=='play'||state=='stop'||state=='sahne')hareket(dt);kenar(dt);$('bs').style.setProperty('--g',Math.max(0,guc));$('bi').classList.toggle('hazir',isteT>0||!!owner&&owner.team==0&&owner!=me);{const y=owner==me?'Çalım':'Kay';if($('bc').firstChild.data!=y)$('bc').firstChild.data=y}
 if(hurt&&state=='play'){const P=hurt.k.g.position;if(!hurt.done){if(walk(pharm,P.x+1,P.z,6,dt)){hurt.done=true;say(pharm,'Dur, krem sürüp yara bandı yapıştırayım.',true);for(const w of hurt.k.wounds)box(.2,.09,.04,0xe8c39a,0,w.position.y,.14,w.parent)}}else if(walk(pharm,17,-9.6,4,dt))hurt=null}
-car.t-=dt;if(!car.on&&car.t<0&&state!='end'){car.on=true;car.h=0;car.g.position.set(-35,0,5);horn();car.music=Math.random()<.6;mStep=0;if(car.music)say({g:car.g},'♫ Arabesk son ses ♫')}
-if(abiMac&&!car.on)car.t=Math.max(car.t,4);if(car.on){if(car.music)arabesk(dt);const C=car.g.position,block=kids.some(k=>Math.abs(k.g.position.z-C.z)<1.6&&k.g.position.x-C.x>0&&k.g.position.x-C.x<4);
-if(block){car.h-=dt;if(car.h<=0){horn();car.h=1.6;say({g:car.g},'Çekilin yoldan yahu!',true)}}else{C.x+=dt*7;for(const w of car.g.userData.wheels)w.rotation.z-=dt*19;car.h=Math.max(car.h,0)}
-if(C.x<-12&&!block)car.h=2;if(C.x>35){car.on=false;car.t=R(20,35)}}
+trafikAdim(dt);
 if(visit){if(!visit.got){if(walk(mom,-6,-7.5,3,dt)){visit.got=true;say(mom,visit.s?'Salçalı ekmek yaptım, gelin!':'Su getirdim, terlemişsiniz!',true);if(visit.s)box(.5,.12,.3,0xc0392b,0,1.2,.5,mom.g).name='f';else box(.2,.45,.2,0x99ccff,0,1.2,.5,mom.g).name='f';kids.forEach(k=>k.cd=Math.max(k.cd,2.5))}}else if((visit.t+=dt)>4&&walk(mom,-14,-9.6,3,dt)){const f=mom.g.getObjectByName('f');if(f)mom.g.remove(f);mom.g.visible=false;visit=null}}
 cust.forEach((c,i)=>{const s=Math.sin(clock*.25+i*3);walk(c,-18+i*27,s>0?-11.3:-9.3,1,dt);c.g.visible=c.g.position.z>-11});
 dice.position.y=1.16+Math.max(0,Math.sin(clock*3))*.3;dice.rotation.x=clock*4;
@@ -203,8 +200,8 @@ if(dik!==dikMi){dikMi=dik;yaw=dik?-Math.PI/2:0;pit=dik?.98:.5;dist=24;const q=ki
 const k=Math.max(0,1-dist/24),fx=me?me.g.position.x*(.12+.88*k):0,fz=me?me.g.position.z*(.08+.8*k):0;
 const koy=(d,x,z)=>{cam.position.set(x+Math.sin(yaw)*Math.cos(pit)*d,Math.sin(pit)*d+.5,z+Math.cos(yaw)*Math.cos(pit)*d);cam.lookAt(x,.5,z);cam.updateMatrixWorld()};
 const ust=dik?.72:H<500?.74:.8;let lo=10,hi=140;
-for(let i=0;i<12;i++){const d=(lo+hi)/2;koy(d,0,0);const sigar=kose.every(c=>{t3.copy(c).project(cam);return Math.abs(t3.x)<.96&&Math.abs(t3.y)<ust});if(sigar)hi=d;else lo=d}
-manzara(t/1000,dusk);if((state=='wait'||bakis>0)&&!ozelKam){bakis-=dt;const a=t/9000;cam.position.set(-7+Math.sin(a)*5,10.5+Math.sin(a*.7)*1.2,1.5);cam.lookAt(1.5+Math.sin(a)*1.5,2.6,-31);cam.updateMatrixWorld()}else if(agirKamera(dt)){}else if(ozelKam){cam.position.copy(ozelKam.p);cam.lookAt(ozelKam.l);cam.updateMatrixWorld()}else koy(hi*dist/24,fx,fz);gorunum();fade(north,cam.position.z<-10.5&&state!='wait');south.visible=cam.position.z<13;cam.updateMatrixWorld();
+for(let i=0;i<12;i++){const d=(lo+hi)/2;koy(d,0,0);const sigar=kose.every(c=>{t3.set(c.x,c.y,c.z*(EN+.4)/7.4).project(cam);return Math.abs(t3.x)<.96&&Math.abs(t3.y)<ust});if(sigar)hi=d;else lo=d}
+manzara(t/1000,dusk);if((state=='wait'||bakis>0)&&!ozelKam){bakis-=dt;const a=t/9000;cam.position.set(-7+Math.sin(a)*5,10.5+Math.sin(a*.7)*1.2,1.5);cam.lookAt(1.5+Math.sin(a)*1.5,2.6,-31);cam.updateMatrixWorld()}else if(agirKamera(dt)){}else if(ozelKam){cam.position.copy(ozelKam.p);cam.lookAt(ozelKam.l);cam.updateMatrixWorld()}else koy(hi*dist/24,fx,fz);gorunum();fade(north,cam.position.z<-10.5&&state!='wait');south.visible=cam.position.z<(EN<6?10.3:13);cam.updateMatrixWorld();
 if(me){const gz=!!ozelKam||agirT>0||state=='end';tag.hidden=gz;if(me.isaret)me.isaret.forEach(q=>q.visible=!gz);const v=me.g.position.clone();v.y+=2.7;v.project(cam);tag.style.left=(v.x+1)/2*innerWidth+'px';tag.style.top=(1-v.y)/2*innerHeight+'px'}
 if((msgT-=dt)<0)$('msg').hidden=true;if((spBantT-=dt)<0)spBant.hidden=true;odulAdim(dt);if(adimF)adimF(dt);if(onKisi){onKisi.g.rotation.y=Math.sin(t/1300)*.75+.1;dur(onKisi)}
 for(let i=bubs.length;i--;){const b=bubs[i],v=b.p.g.position.clone();v.y+=(b.p.yas||1)*(b.yuk?b.yuk+(1.6-b.t)*.5:2.3);v.project(cam);b.en=b.en||b.d.offsetWidth/2+8;b.d.style.left=Math.max(b.en,Math.min(innerWidth-b.en,(v.x+1)/2*innerWidth))+'px';b.d.style.top=Math.max(44,(1-v.y)/2*innerHeight)+'px';if((b.t-=dt)<0){b.d.remove();bubs.splice(i,1)}}
